@@ -12,22 +12,31 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
+
   <body class="bg-zinc-950 text-zinc-100">
-    <header class="relative flex items-center border-b border-zinc-800">
-      <!-- Brand (fixed left) -->
+    <header class="relative border-b border-zinc-800">
       <a
         href="/"
-        class="absolute left-6 text-sm font-semibold tracking-wide text-zinc-100 hover:text-white"
+        class="absolute left-6 top-1/2 -translate-y-1/2 text-sm font-semibold tracking-wide text-zinc-100 hover:text-white"
       >
         Zaid Dev
       </a>
 
-      <!-- Navigation (unchanged) -->
-      <nav class="max-w-4xl mx-auto px-6 py-4 flex gap-6 text-sm">
-        <a class="hover:text-white text-zinc-300" href="/">Home</a>
-        <a class="hover:text-white text-zinc-300" href="/projects">Projects</a>
-        <a class="hover:text-white text-zinc-300" href="/contact">Contact</a>
+      <nav
+        class="mx-auto max-w-4xl px-6 py-4 flex justify-center gap-6 text-sm"
+      >
+        <a class="text-zinc-300 hover:text-white" href="/projects">Projects</a>
+        <a class="text-zinc-300 hover:text-white" href="/contact">Contact</a>
       </nav>
+
+      <a
+        href="https://www.linkedin.com/in/zaid-martinez-sasso/"
+        target="_blank"
+        rel="noreferrer"
+        class="absolute right-6 top-1/2 -translate-y-1/2 text-sm text-zinc-300 hover:text-white"
+      >
+        LinkedIn ↗
+      </a>
     </header>
 
     <main class="max-w-4xl mx-auto px-6 py-4"></main>
