@@ -1,0 +1,109 @@
+<%- include("partials/header", { title }) %>
+
+<section
+  class="mx-6 mb-10 relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950"
+>
+  <div class="pointer-events-none absolute inset-0">
+    <div
+      class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_55%)]"
+    ></div>
+  </div>
+
+  <div class="relative px-6 py-12 sm:px-10 sm:py-16">
+    <div class="max-w-2xl">
+      <h1
+        class="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-5xl"
+      >
+        Contact
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
+        Open to development roles (frontend, backend, or full-stack). If any
+        part of my work seems relevant, feel free to reach out directly.
+      </p>
+
+      <div class="mt-8 space-y-4">
+        <!-- Email -->
+        <a
+          href="mailto:z.mtz2000@gmail.com"
+          class="group flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-900/30 px-5 py-4 hover:bg-zinc-900/50"
+        >
+          <div>
+            <div class="text-sm text-zinc-400">Email</div>
+            <div class="text-base font-medium text-zinc-100">
+              z.mtz2000@gmail.com
+            </div>
+          </div>
+          <span class="text-zinc-400 group-hover:text-zinc-200">↗</span>
+        </a>
+
+        <!-- Phone -->
+        <a
+          href="tel:+528122138889"
+          class="group flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-900/30 px-5 py-4 hover:bg-zinc-900/50"
+        >
+          <div>
+            <div class="text-sm text-zinc-400">Phone</div>
+            <div class="text-base font-medium text-zinc-100">
+              +52 812 213 8889
+            </div>
+          </div>
+          <span class="text-zinc-400 group-hover:text-zinc-200">↗</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a
+          href="https://www.linkedin.com/in/zaid-martinez-sasso/"
+          target="_blank"
+          rel="noreferrer"
+          class="group flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-900/30 px-5 py-4 hover:bg-zinc-900/50"
+        >
+          <div>
+            <div class="text-sm text-zinc-400">LinkedIn</div>
+            <div class="text-base font-medium text-zinc-100">
+              View LinkedIn profile
+            </div>
+          </div>
+          <span class="text-zinc-400 group-hover:text-zinc-200">↗</span>
+        </a>
+
+        <!-- Location -->
+        <div
+          class="flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-900/30 px-5 py-4"
+        >
+          <div>
+            <div class="text-sm text-zinc-400">Location</div>
+            <div class="text-base font-medium text-zinc-100">
+              Monterrey, N.L. — MX
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="mailto:z.mtz2000@gmail.com"
+          class="inline-flex items-center justify-center rounded-xl bg-zinc-50 px-5 py-3 text-sm font-medium text-zinc-950 hover:bg-white"
+        >
+          Email me
+        </a>
+
+        <a
+          href="/projects"
+          class="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/30 px-5 py-3 text-sm font-medium text-zinc-100 hover:bg-zinc-900/50"
+        >
+          View projects
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

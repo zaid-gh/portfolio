@@ -1,0 +1,389 @@
+<%- include("partials/header", { title }) %>
+
+<!-- Breadcrumb -->
+<nav class="mx-6 pb-8 text-sm text-zinc-400">
+  <a class="hover:text-white" href="/projects">Projects</a>
+  <span class="mx-2">/</span>
+  <span class="text-zinc-200"><%= project.name %></span>
+</nav>
+
+<!-- Project hero -->
+<section
+  class="relative mx-6 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950"
+>
+  <div class="pointer-events-none absolute inset-0">
+    <div
+      class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-fuchsia-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_55%)]"
+    ></div>
+  </div>
+
+  <div class="relative px-6 py-10 sm:px-10 sm:py-14">
+    <div
+      class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between"
+    >
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/40 px-3 py-1 text-xs text-zinc-300"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Case study
+          </span>
+
+          <% if (project.stack && project.stack.length) { %>
+          <div class="hidden sm:flex flex-wrap gap-2">
+            <% project.stack.forEach(s => { %>
+            <span
+              class="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1 text-xs text-zinc-300"
+            >
+              <%= s %>
+            </span>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+
+        <h1
+          class="mt-4 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-5xl"
+        >
+          <%= project.name %>
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
+          <%= project.tagline %>
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <% if (project.links && project.links.live) { %>
+          <a
+            href="<%= project.links.live %>"
+            class="inline-flex items-center justify-center rounded-xl bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-950 shadow-sm hover:bg-white"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View live <span class="ml-2">↗</span>
+          </a>
+          <% } %> <% if (project.links && project.links.github) { %>
+          <a
+            href="<%= project.links.github %>"
+            class="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-2.5 text-sm font-medium text-zinc-100 hover:bg-zinc-900"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View GitHub <span class="ml-2">↗</span>
+          </a>
+          <% } %>
+
+          <a
+            href="/projects"
+            class="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-transparent px-4 py-2.5 text-sm font-medium text-zinc-300 hover:bg-zinc-900/30"
+          >
+            Back <span class="ml-2">←</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="grid w-full grid-cols-2 gap-3 lg:w-[420px] lg:grid-cols-1">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
+          <div class="text-xs text-zinc-400">Type</div>
+          <div class="mt-1 text-sm font-medium text-zinc-100">
+            <% if (project.stack && project.stack.includes("WordPress")) { %>
+            CMS + custom logic <% } else { %> Web app (frontend + backend) <% }
+            %>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
+          <div class="text-xs text-zinc-400">Focus</div>
+          <div class="mt-1 text-sm font-medium text-zinc-100">
+            Architecture, UX, and production delivery
+          </div>
+        </div>
+
+        <div
+          class="col-span-2 lg:col-span-1 rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4 sm:hidden"
+        >
+          <div class="text-xs text-zinc-400">Stack</div>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <% (project.stack || []).forEach(s => { %>
+            <span
+              class="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1 text-xs text-zinc-300"
+            >
+              <%= s %>
+            </span>
+            <% }) %>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Main content -->
+<section class="my-10 mx-6 grid gap-6 lg:grid-cols-5">
+  <!-- Left column: Highlights + Evidence -->
+  <div class="lg:col-span-3 space-y-6">
+    <!-- Highlights -->
+    <div class="rounded-3xl border border-zinc-800 bg-zinc-950 p-6">
+      <h2 class="text-lg font-semibold text-zinc-50">Highlights</h2>
+
+      <ul class="mt-5 grid gap-3 text-sm text-zinc-200">
+        <% (project.bullets || []).forEach(b => { %>
+        <li
+          class="flex gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/20 p-4"
+        >
+          <span
+            class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500"
+          ></span>
+          <span class="leading-relaxed"><%= b %></span>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <!-- Evidence -->
+    <% if (project.evidence && project.evidence.length) { %>
+    <div class="rounded-3xl border border-zinc-800 bg-zinc-950 p-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-zinc-50">Evidence</h2>
+          <p class="mt-1 text-sm text-zinc-400">
+            Screenshots and short recordings from the real system.
+          </p>
+        </div>
+        <span class="text-xs text-zinc-500">
+          <%= project.evidence.length %> items
+        </span>
+      </div>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <% project.evidence.forEach((e, idx) => { %>
+        <figure class="space-y-2">
+          <button
+            type="button"
+            class="group block w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/30 text-left"
+            data-type="<%= e.type || 'image' %>"
+            data-src="<%= e.src %>"
+            data-poster="<%= e.poster || '' %>"
+            data-caption="<%= e.caption || '' %>"
+            onclick="openEvidenceFromEl(this)"
+            aria-label="Open evidence"
+          >
+            <% if (e.type === "video") { %>
+            <div class="relative">
+              <video src="<%= e.src %>" <% if (e.poster) { %>
+                poster="<%= e.poster %>" <% } %> muted playsinline
+                preload="metadata" class="h-full w-full object-cover" >
+              </video>
+
+              <div
+                class="pointer-events-none absolute inset-0 flex items-center justify-center"
+              >
+                <div
+                  class="rounded-full border border-zinc-700 bg-zinc-950/70 px-3 py-1 text-xs text-zinc-200"
+                >
+                  Video
+                </div>
+              </div>
+            </div>
+            <% } else { %>
+            <img
+              src="<%= e.src %>"
+              alt="<%= e.caption || 'Project evidence' %>"
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.01]"
+            />
+            <% } %>
+          </button>
+
+          <% if (e.caption) { %>
+          <figcaption class="text-xs leading-relaxed text-zinc-400">
+            <%= e.caption %>
+          </figcaption>
+          <% } %>
+        </figure>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- Right column: Stack + Links -->
+  <div class="lg:col-span-2 space-y-6">
+    <div class="rounded-3xl border border-zinc-800 bg-zinc-950 p-6">
+      <h2 class="text-lg font-semibold text-zinc-50">Stack</h2>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <% (project.stack || []).forEach(s => { %>
+        <span
+          class="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1 text-xs text-zinc-300"
+        >
+          <%= s %>
+        </span>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-zinc-800 bg-zinc-950 p-6">
+      <h2 class="text-lg font-semibold text-zinc-50">Links</h2>
+
+      <div class="mt-4 grid gap-3">
+        <% if (project.links && project.links.github) { %>
+        <a
+          href="<%= project.links.github %>"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-900/20 px-4 py-3 text-sm text-zinc-200 hover:bg-zinc-900/40"
+        >
+          <span>GitHub</span>
+          <span class="text-zinc-400">↗</span>
+        </a>
+        <% } %> <% if (project.links && project.links.live) { %>
+        <a
+          href="<%= project.links.live %>"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-900/20 px-4 py-3 text-sm text-zinc-200 hover:bg-zinc-900/40"
+        >
+          <span>Live</span>
+          <span class="text-zinc-400">↗</span>
+        </a>
+        <% } %> <% if ((!project.links || (!project.links.github &&
+        !project.links.live))) { %>
+        <div
+          class="rounded-2xl border border-zinc-800 bg-zinc-900/20 px-4 py-3 text-sm text-zinc-300"
+        >
+          Links are private or not publicly available.
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Evidence Lightbox -->
+<div
+  id="evidenceModal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+  aria-hidden="true"
+>
+  <div
+    class="absolute inset-0 bg-black/70 backdrop-blur-sm"
+    onclick="closeEvidence()"
+  ></div>
+
+  <div
+    class="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 shadow-2xl"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div
+      class="flex items-center justify-between gap-3 border-b border-zinc-800 px-5 py-4"
+    >
+      <div class="min-w-0">
+        <div class="text-sm font-medium text-zinc-100">Evidence</div>
+        <div class="mt-1 text-xs text-zinc-400" id="evidenceCaption"></div>
+      </div>
+
+      <button
+        type="button"
+        class="rounded-xl border border-zinc-800 bg-zinc-900/30 px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-900/60"
+        onclick="closeEvidence()"
+      >
+        Close ✕
+      </button>
+    </div>
+
+    <div class="max-h-[75vh] overflow-auto p-4">
+      <div
+        id="evidenceMedia"
+        class="overflow-hidden rounded-2xl border border-zinc-800 bg-black/20"
+      ></div>
+    </div>
+  </div>
+</div>
+<script>
+  function openEvidenceFromEl(el) {
+    // quick debug (quita luego)
+    console.log("openEvidenceFromEl fired", el);
+
+    const e = {
+      type: el.dataset.type || "image",
+      src: el.dataset.src,
+      poster: el.dataset.poster || "",
+      caption: el.dataset.caption || "",
+    };
+
+    openEvidence(e);
+  }
+
+  function openEvidence(e) {
+    console.log("openEvidence", e);
+
+    const modal = document.getElementById("evidenceModal");
+    const caption = document.getElementById("evidenceCaption");
+    const media = document.getElementById("evidenceMedia");
+
+    if (!modal || !caption || !media) {
+      console.error("Modal elements not found", { modal, caption, media });
+      return;
+    }
+
+    media.innerHTML = "";
+    caption.textContent = e.caption || "";
+
+    if (e.type === "video") {
+      const v = document.createElement("video");
+      v.src = e.src;
+      v.controls = true;
+      v.autoplay = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.style.width = "100%";
+      v.style.display = "block";
+      if (e.poster) v.poster = e.poster;
+      media.appendChild(v);
+    } else {
+      const img = document.createElement("img");
+      img.src = e.src;
+      img.alt = e.caption || "Project evidence";
+      img.style.width = "100%";
+      img.style.height = "auto";
+      img.style.display = "block";
+      media.appendChild(img);
+    }
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.addEventListener("keydown", onEsc);
+    document.documentElement.style.overflow = "hidden";
+  }
+
+  function closeEvidence() {
+    const modal = document.getElementById("evidenceModal");
+    const media = document.getElementById("evidenceMedia");
+
+    if (media) media.innerHTML = "";
+    if (modal) {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.removeEventListener("keydown", onEsc);
+    document.documentElement.style.overflow = "";
+  }
+
+  function onEsc(ev) {
+    if (ev.key === "Escape") closeEvidence();
+  }
+</script>
+
+<%- include("partials/footer") %>

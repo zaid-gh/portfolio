@@ -1,0 +1,247 @@
+<%- include("partials/header", { title }) %>
+
+<section
+  class="mx-20 relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950"
+>
+  <!-- Background -->
+  <div class="pointer-events-none absolute inset-0">
+    <div
+      class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-fuchsia-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_55%)]"
+    ></div>
+  </div>
+
+  <div class="relative px-6 py-12 sm:px-10 sm:py-16">
+    <div
+      class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
+    >
+      <!-- Hero -->
+      <div class="max-w-2xl">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/40 px-3 py-1 text-xs text-zinc-300"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          Available for Full-Stack roles (React · Node · Express ·
+          WordPress/PHP)
+        </div>
+
+        <h1
+          class="mt-5 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-5xl"
+        >
+          Zaid — Developer focused on building structured, production-ready web
+          applications.
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
+          I build web applications end to end, paying close attention to
+          structure, logic, and how systems behave in production.
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a
+            href="/projects"
+            class="inline-flex items-center justify-center rounded-xl bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-950 shadow-sm hover:bg-white"
+          >
+            View all projects
+            <span class="ml-2">→</span>
+          </a>
+
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-2.5 text-sm font-medium text-zinc-100 hover:bg-zinc-900"
+          >
+            Contact
+          </a>
+
+          <div class="text-xs text-zinc-400 sm:ml-2">
+            Monterrey, MX · Open to remote, hybrid, or on-site roles
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats / chips -->
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:w-[420px]">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
+          <div class="text-xs text-zinc-400">Stack</div>
+          <div class="mt-1 text-sm font-medium text-zinc-100">
+            React · Node · Express
+          </div>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4">
+          <div class="text-xs text-zinc-400">CMS</div>
+          <div class="mt-1 text-sm font-medium text-zinc-100">
+            WordPress · PHP · ACF
+          </div>
+        </div>
+        <div
+          class="col-span-2 sm:col-span-1 rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4"
+        >
+          <div class="text-xs text-zinc-400">Focus</div>
+          <div class="mt-1 text-sm font-medium text-zinc-100">
+            Architecture + clarity
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured projects section -->
+<section class="my-10 mx-10">
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-semibold text-zinc-50 sm:text-2xl">
+        Featured projects
+      </h2>
+      <p class="mt-1 text-sm text-zinc-400">
+        Two core projects: a custom web application and a WordPress site with
+        tailored backend logic.
+      </p>
+    </div>
+
+    <a
+      href="/projects"
+      class="hidden text-sm text-zinc-300 hover:text-white sm:inline-flex"
+    >
+      View full list <span class="ml-1">→</span>
+    </a>
+  </div>
+
+  <div class="mt-6 grid gap-5 lg:grid-cols-2">
+    <!-- Card 1 -->
+    <a
+      href="/projects/spine-concepts"
+      class="group relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 p-6 transition hover:border-zinc-700"
+    >
+      <div
+        class="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100"
+      >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.16),transparent_55%)]"
+        ></div>
+      </div>
+
+      <div class="relative">
+        <div class="flex items-center justify-between gap-3">
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/40 px-3 py-1 text-xs text-zinc-300"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+            Production web application
+          </div>
+
+          <div class="text-xs text-zinc-500">
+            React · Node · Express · Render
+          </div>
+        </div>
+
+        <h3 class="mt-4 text-lg font-semibold text-zinc-50 sm:text-xl">
+          Spine Concepts
+        </h3>
+
+        <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+          Corporate web application built with a modular React frontend and a
+          lightweight Node/Express backend, designed for clear structure,
+          maintainability, and production use.
+        </p>
+
+        <ul class="mt-5 grid gap-2 text-sm text-zinc-300">
+          <li class="flex gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+            Modular application structure (pages, components, services)
+          </li>
+          <li class="flex gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+            Backend logic for contact handling and email delivery
+          </li>
+          <li class="flex gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+            Deployed and maintained in a production environment
+          </li>
+        </ul>
+
+        <div
+          class="mt-6 inline-flex items-center text-sm font-medium text-zinc-100"
+        >
+          View case study
+          <span class="ml-2 transition group-hover:translate-x-1">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 2 -->
+    <a
+      href="/projects/sportcare"
+      class="group relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 p-6 transition hover:border-zinc-700"
+    >
+      <div
+        class="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100"
+      >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(236,72,153,0.14),transparent_55%)]"
+        ></div>
+      </div>
+
+      <div class="relative">
+        <div class="flex items-center justify-between gap-3">
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/40 px-3 py-1 text-xs text-zinc-300"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-fuchsia-400"></span>
+            CMS with custom backend logic
+          </div>
+
+          <div class="text-xs text-zinc-500">WordPress · PHP · ACF · MySQL</div>
+        </div>
+
+        <h3 class="mt-4 text-lg font-semibold text-zinc-50 sm:text-xl">
+          Sportcare
+        </h3>
+
+        <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+          Content-driven platform built on WordPress, with custom data modeling
+          and backend logic to support a technical catalog and protected
+          resources.
+        </p>
+
+        <ul class="mt-5 grid gap-2 text-sm text-zinc-300">
+          <li class="flex gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+            Data modeling using CPTs and Advanced Custom Fields
+          </li>
+          <li class="flex gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+            Custom PHP logic for filtering, rendering, and UI behavior
+          </li>
+          <li class="flex gap-2">
+            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+            Form processing, email verification, and lead storage
+          </li>
+        </ul>
+
+        <div
+          class="mt-6 inline-flex items-center text-sm font-medium text-zinc-100"
+        >
+          View case study
+          <span class="ml-2 transition group-hover:translate-x-1">→</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="mt-6 sm:hidden">
+    <a
+      href="/projects"
+      class="inline-flex text-sm text-zinc-300 hover:text-white"
+    >
+      View full list <span class="ml-1">→</span>
+    </a>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

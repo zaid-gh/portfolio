@@ -1,0 +1,152 @@
+<%- include("partials/header", { title }) %>
+
+<section
+  class="mx-6 relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950"
+>
+  <div class="pointer-events-none absolute inset-0">
+    <div
+      class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl"
+    ></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_55%)]"
+    ></div>
+  </div>
+
+  <div class="relative px-6 py-10 sm:px-10 sm:py-14">
+    <h1 class="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-5xl">
+      Projects
+    </h1>
+    <p
+      class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg"
+    >
+      Selected projects showcasing my work across web development, application
+      architecture, and implementation.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-2 text-xs text-zinc-300">
+      <span class="rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1"
+        >React · Node · Express</span
+      >
+      <span class="rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1"
+        >WordPress · PHP · ACF</span
+      >
+      <span class="rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1"
+        >Production / technical focus</span
+      >
+    </div>
+  </div>
+</section>
+
+<% var all = projects || []; var webApps = []; var wpSites = []; for (var i = 0;
+i < all.length; i++) { var p = all[i]; var stack = p.stack || []; var isWP =
+stack.indexOf("WordPress") !== -1; if (isWP) wpSites.push(p); else
+webApps.push(p); } %>
+
+<div class="m-10 grid gap-10">
+  <section>
+    <div>
+      <h2 class="text-xl font-semibold text-zinc-50">Web Apps</h2>
+      <p class="mt-1 text-sm text-zinc-400">
+        Frontend + lightweight backend, routes and services.
+      </p>
+    </div>
+
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      <% for (var j = 0; j < webApps.length; j++) { var p = webApps[j]; %>
+      <a
+        href="/projects/<%= p.slug %>"
+        class="group rounded-3xl border border-zinc-800 bg-zinc-950 p-6 hover:border-zinc-700"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-semibold text-zinc-50"><%= p.name %></h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+              <%= p.tagline %>
+            </p>
+          </div>
+          <span class="text-zinc-400 transition group-hover:translate-x-1"
+            >→</span
+          >
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <% for (var k = 0; k < (p.stack || []).length; k++) { %>
+          <span
+            class="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1 text-xs text-zinc-300"
+          >
+            <%= p.stack[k] %>
+          </span>
+          <% } %>
+        </div>
+
+        <div class="mt-5 text-sm text-zinc-400">
+          <% if ((p.bullets || []).length) { %>
+          <span class="text-zinc-300">Key:</span> <%= p.bullets[0] %> <% } %>
+        </div>
+      </a>
+      <% } %> <% if (!webApps.length) { %>
+      <div
+        class="rounded-3xl border border-zinc-800 bg-zinc-950 p-6 text-sm text-zinc-400"
+      >
+        No projects in this category yet.
+      </div>
+      <% } %>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2 class="text-xl font-semibold text-zinc-50">WordPress / CMS</h2>
+      <p class="mt-1 text-sm text-zinc-400">
+        Data modeling with CPT/ACF, PHP snippets, and data flows.
+      </p>
+    </div>
+
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      <% for (var j2 = 0; j2 < wpSites.length; j2++) { var p2 = wpSites[j2]; %>
+      <a
+        href="/projects/<%= p2.slug %>"
+        class="group rounded-3xl border border-zinc-800 bg-zinc-950 p-6 hover:border-zinc-700"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-semibold text-zinc-50"><%= p2.name %></h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+              <%= p2.tagline %>
+            </p>
+          </div>
+          <span class="text-zinc-400 transition group-hover:translate-x-1"
+            >→</span
+          >
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <% for (var k2 = 0; k2 < (p2.stack || []).length; k2++) { %>
+          <span
+            class="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/30 px-3 py-1 text-xs text-zinc-300"
+          >
+            <%= p2.stack[k2] %>
+          </span>
+          <% } %>
+        </div>
+
+        <div class="mt-5 text-sm text-zinc-400">
+          <% if ((p2.bullets || []).length) { %>
+          <span class="text-zinc-300">Key:</span> <%= p2.bullets[0] %> <% } %>
+        </div>
+      </a>
+      <% } %> <% if (!wpSites.length) { %>
+      <div
+        class="rounded-3xl border border-zinc-800 bg-zinc-950 p-6 text-sm text-zinc-400"
+      >
+        No projects in this category yet.
+      </div>
+      <% } %>
+    </div>
+  </section>
+</div>
+
+<%- include("partials/footer") %>

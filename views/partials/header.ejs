@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title %></title>
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2318181b%22/><text x=%2250%25%22 y=%2270%25%22 text-anchor=%22middle%22 font-size=%2270%22 fill=%22white%22 font-family=%22Arial, Helvetica, sans-serif%22>Z</text></svg>"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-zinc-950 text-zinc-100">
+    <header class="relative flex items-center border-b border-zinc-800">
+      <!-- Brand (fixed left) -->
+      <a
+        href="/"
+        class="absolute left-6 text-sm font-semibold tracking-wide text-zinc-100 hover:text-white"
+      >
+        Zaid Dev
+      </a>
+
+      <!-- Navigation (unchanged) -->
+      <nav class="max-w-4xl mx-auto px-6 py-4 flex gap-6 text-sm">
+        <a class="hover:text-white text-zinc-300" href="/">Home</a>
+        <a class="hover:text-white text-zinc-300" href="/projects">Projects</a>
+        <a class="hover:text-white text-zinc-300" href="/contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-4"></main>
+  </body>
+</html>
